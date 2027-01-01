@@ -9,7 +9,7 @@ summary:
 case: wurzel
 iteration: WZ-0.4.0
 tags: [testing, discovery, offers]
-draft: true
+draft: false
 body:
   en:
     - "During the Level 5 walk I found that on my first project, the position \"Rasen mähen\" had become a second \"Grünschnitt entsorgen\". I suspected my edits in an offer that morning, and the server log confirmed it: one save re-added a removed line together with a quantity change, and the next save wrote another row's description onto the \"Rasen mähen\" position."

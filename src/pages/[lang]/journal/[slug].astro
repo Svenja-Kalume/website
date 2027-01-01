@@ -5,9 +5,11 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { absoluteUrl, blogPostingSchema } from '../../../lib/schema';
 import { languages, useTranslations, localize, toLang } from '../../../i18n/ui';
 import { allIterations, iterationLabel, iterationSlug } from '../../../lib/iterations';
+import { journalEntries } from '../../../lib/journal';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('journal');
+  // Published entries only: a page built for a draft is public, even with nothing linking to it.
+  const entries = await journalEntries();
   return Object.keys(languages).flatMap((lang) =>
     entries.map((entry) => ({ params: { lang, slug: entry.id }, props: { entry } }))
   );

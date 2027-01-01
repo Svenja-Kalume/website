@@ -13,6 +13,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { ui, localize, defaultLang } from '../i18n/ui';
 import { allIterations, iterationsOf, iterationSlug } from '../lib/iterations';
+import { journalEntries } from '../lib/journal';
 import { SITE_URL } from '../lib/schema';
 
 const t = ui[defaultLang];
@@ -23,9 +24,7 @@ const line = (label: string, path: string, note?: string) =>
 export const GET: APIRoute = async () => {
   const cases = (await getCollection('case-studies')).sort((a, b) => a.data.order - b.data.order);
   const iterations = await allIterations();
-  const journal = (await getCollection('journal')).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  );
+  const journal = await journalEntries();
 
   const out: string[] = [
     `# ${t['site.title']}`,
