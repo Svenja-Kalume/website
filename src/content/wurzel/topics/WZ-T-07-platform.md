@@ -15,7 +15,10 @@ levelSummary:
   WZ-0.3.0-level-4:
     en: "Make saving reliable"
     de: "Speichern absichern"
-requirements: [WZ-R-05, WZ-R-11]
+  WZ-0.5.0:
+    en: "Deploy and back up safely"
+    de: "Sicher ausliefern und sichern"
+requirements: [WZ-R-05, WZ-R-11, WZ-R-24]
 # WZ-R-15 (save, preview and export integrity) spans offers, positions and invoices, so
 # no topic claims it; the three decisions it produced are about the autosave engine and
 # are listed here explicitly, beside the diagrams that draw them.
