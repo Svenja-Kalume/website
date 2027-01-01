@@ -9,7 +9,7 @@ summary:
 case: wurzel
 iteration: WZ-0.4.0
 tags: [discovery, decision, bdr, dsdr, offers]
-draft: true
+draft: false
 body:
   en:
     - "This block was about how frozen and past offers are viewed. Two assumptions about replaced offers were wrong, and each was caught by checking it against the app before building on it."
